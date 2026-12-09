@@ -6,6 +6,7 @@ import { LoadPanel } from "./load-panel.js";
 import { ProofPanel, paintPage } from "./proof-panel.js";
 import { PrintPanel } from "./print-panel.js";
 import { ComparisonPanel } from "./compare-panel.js";
+import { PairPanel } from "./pair-panel.js";
 import { TracePanel } from "./trace-panel.js";
 
 const controller = new StudioController(window, issue);
@@ -18,8 +19,10 @@ const notify = (message, type = "notice") => {
   status.textContent = message;
   status.dataset.type = type;
   issuePanel.refreshAll();
+  proof.render();
   printPanel.refresh();
   comparison.refresh();
+  pairPanel.render();
 };
 const editor = new EditorPanel(document.getElementById("editor-panel"), controller.desk, notify);
 const proof = new ProofPanel(
@@ -34,6 +37,7 @@ const load = new LoadPanel(document.getElementById("load-panel"), controller, se
 const trace = new TracePanel(document.getElementById("trace-panel"), controller);
 const printPanel = new PrintPanel(document.getElementById("proof-panel"), controller, paintPage);
 const comparison = new ComparisonPanel(document.getElementById("proof-panel"), controller, proof);
+const pairPanel = new PairPanel(document.getElementById("proof-panel"), controller, notify);
 const unsubscribe = controller.subscribe(event => {
   trace.invalidate();
   if (event.type === "replay") load.updateReplay(event.replay);
@@ -54,5 +58,6 @@ window.addEventListener("pagehide", event => {
   issuePanel.close();
   printPanel.close();
   comparison.close();
+  pairPanel.close();
   controller.close();
 });

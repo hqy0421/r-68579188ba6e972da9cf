@@ -35,6 +35,22 @@ function makeStory([id, title, heading, copy], paragraphs) {
 
 export const issue = titles.map((story, index) => makeStory(story, [28, 60, 42][index]));
 
+// Preset cross-page pairs ("对稿" groups) offered by the combined sign-off
+// panel. Each group names two issue stories whose current full editions are
+// signed together as one combined sample.
+export const pairs = Object.freeze([
+  Object.freeze({
+    id: "estuary-allotment",
+    title: "At the tide line × The evening allotment",
+    stories: Object.freeze(["tideline", "allotment"])
+  }),
+  Object.freeze({
+    id: "allotment-night-bus",
+    title: "The evening allotment × Night service",
+    stories: Object.freeze(["allotment", "night-bus"])
+  })
+]);
+
 const lines = [
   " The light had started to move.",
   " We recorded the change before opening the gate.",
